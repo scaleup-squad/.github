@@ -21,7 +21,10 @@ permissions:
 
 jobs:
   gitleaks:
-    runs-on: ubuntu-latest
+    # 러너는 부른 레포의 변수로 고른다 — 비어 있으면 GitHub hosted. hosted 가 막히면(결제·한도) 그 레포에 변수만 넣는다:
+    #   gh variable set RUNNER_LINUX -R <repo> --body '["self-hosted","hermes-ci"]'
+    # 아래 설치 단계가 linux_x64 바이너리라 리눅스 러너만 된다.
+    runs-on: ${{ fromJSON(vars.RUNNER_LINUX || '"ubuntu-latest"') }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
